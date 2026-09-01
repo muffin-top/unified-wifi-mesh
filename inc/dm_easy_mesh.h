@@ -26,6 +26,7 @@
 #include "dm_network.h"
 #include "dm_ieee_1905_security.h"
 #include "dm_network_ssid.h"
+#include "dm_neighbor.h"
 #include "dm_radio.h"
 #include "dm_bss.h"
 #include "dm_sta.h"
@@ -77,6 +78,7 @@ public:
 	dm_policy_t	m_policy[EM_MAX_POLICIES];
 	hash_map_t		*m_scan_result_map = NULL;
     hash_map_t  	*m_sta_map = NULL;
+	hash_map_t      *m_neighbor_map = NULL;
     hash_map_t      *m_sta_assoc_map = NULL;
     hash_map_t      *m_sta_dassoc_map = NULL;
     dm_cac_comp_t	m_cac_comp;
@@ -2290,7 +2292,15 @@ public:
 	 * @note Ensure that the list of stations is properly initialized before calling this function.
 	 */
 	dm_sta_t *get_next_sta(mac_address_t sta_mac, dm_sta_t *psta);
-    
+
+// xxx pherur bs begin
+dm_neighbor_t *get_first_neighbor();
+dm_neighbor_t *get_next_neighbor(dm_neighbor_t *neigh);
+dm_neighbor_t *get_neighbor(const char *key);
+void put_neighbor(const char *key, const dm_neighbor_t *neigh);
+void remove_neighbor(const char *key);
+//xxx pherur bs end
+
 	/**!
 	 * @brief Checks if there is at least one associated station.
 	 *

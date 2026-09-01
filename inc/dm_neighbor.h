@@ -23,21 +23,21 @@
 
 class dm_neighbor_t {
 public:
-    em_neighbor_info_t    m_neighbor_info;
+    em_long_string_t    m_key;
+    em_neighbor_t    m_neighbor_info;
 
 public:
-    int init() { memset(&m_neighbor_info, 0, sizeof(em_neighbor_info_t)); return 0; }
-    em_neighbor_info_t *get_neighbor_info() { return &m_neighbor_info; }
+    int init() { memset(&m_neighbor_info, 0, sizeof(em_neighbor_t)); return 0; }
+    em_neighbor_t *get_neighbor_info() { return &m_neighbor_info; }
     int decode(const cJSON *obj, void *parent_id);
     void encode(cJSON *obj, bool summary = false);
-
-    bool operator == (const dm_neighbor_t& obj);
+    static int parse_neighbor_from_key(const char *key, em_neighbor_t *id);
     void operator = (const dm_neighbor_t& obj);
-
-    dm_neighbor_t(em_neighbor_info_t *bss);
-    dm_neighbor_t(const dm_neighbor_t& bss);
+ 
+    dm_neighbor_t(em_neighbor_t *neighbor);
+    dm_neighbor_t(const dm_neighbor_t& neighbor);
     dm_neighbor_t();
-    ~dm_neighbor_t();
+    ~dm_neighbor_t() { }
 };
 
 #endif

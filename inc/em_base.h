@@ -352,6 +352,18 @@ typedef char    em_subdoc_data_buff_t[0];
 typedef char    em_status_string_t[EM_IO_BUFF_SZ];
 typedef unsigned	char    em_raw_data_t[0];
 
+typedef enum {
+	em_media_type_ieee8023ab = 0x01,
+    em_media_type_ieee80211b_24 = 0x0100,
+    em_media_type_ieee80211g_24,
+    em_media_type_ieee80211a_5,
+    em_media_type_ieee80211n_24,
+    em_media_type_ieee80211n_5,
+    em_media_type_ieee80211ac_5,
+    em_media_type_ieee80211ad_60,
+    em_media_type_ieee80211af,
+    em_media_type_max,
+} em_media_type_t;
 
 typedef struct {
     unsigned char   dsap;
@@ -982,10 +994,19 @@ typedef struct {
 } em_scan_result_id_t;
 
 typedef struct {
-	bssid_t bssid;
-	ssid_t	ssid;
+    /* Key fields */
+    em_long_string_t net_id;
+    mac_address_t discoverer_mac;
+    mac_address_t discoveree_mac;
+
+    /* Link type */
+    em_media_type_t media;
+
+    /* Wireless-specific fields */
+    bssid_t bssid;
+    ssid_t ssid;
     signed char signal_strength;
-	wifi_channelBandwidth_t	bandwidth;
+    wifi_channelBandwidth_t bandwidth;
     unsigned char bss_color;
     unsigned char channel_util;
     unsigned short sta_count;
@@ -2134,19 +2155,6 @@ typedef struct {
     unsigned char   comp_prof1_prof2 : 1;
     unsigned char   comb_front_back : 1;
 } __attribute__((__packed__)) em_ap_radio_advanced_cap_t;
-
-typedef enum {
-	em_media_type_ieee8023ab = 0x01,
-    em_media_type_ieee80211b_24 = 0x0100,
-    em_media_type_ieee80211g_24,
-    em_media_type_ieee80211a_5,
-    em_media_type_ieee80211n_24,
-    em_media_type_ieee80211n_5,
-    em_media_type_ieee80211ac_5,
-    em_media_type_ieee80211ad_60,
-    em_media_type_ieee80211af,
-    em_media_type_max,
-} em_media_type_t;
 
 typedef struct {
     uint8_t reserved : 6;     // Bits 5-0: Reserved

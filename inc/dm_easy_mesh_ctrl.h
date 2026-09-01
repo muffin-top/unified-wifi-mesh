@@ -22,6 +22,7 @@
 #include "em_base.h"
 #include "dm_network_list.h"
 #include "dm_device_list.h"
+#include "dm_neighbor_list.h"
 #include "dm_network_ssid_list.h"
 #include "dm_ieee_1905_security_list.h"
 #include "dm_radio_list.h"
@@ -45,7 +46,7 @@ class dm_easy_mesh_ctrl_t :
     public dm_network_list_t, public dm_device_list_t, public dm_network_ssid_list_t,
     public dm_ieee_1905_security_list_t, public dm_radio_list_t, public dm_radio_cap_list_t,
     public dm_op_class_list_t, public dm_bss_list_t, public dm_sta_list_t, public dm_policy_list_t,
-	public dm_scan_result_list_t {
+	public dm_scan_result_list_t, public dm_neighbor_list_t {
 
 public:
     int m_nb_pipe_rd;
@@ -1192,7 +1193,81 @@ public:
 	 * @note Ensure that the key and network are valid before calling this function.
 	 */
 	void put_network(const char *key, const dm_network_t *net) { m_data_model_list.put_network(key, net); }
+  
+	//xxx - pherur begin
     
+	/**!
+	 * @brief Retrieves the first neighbor from the data model list.
+	 *
+	 * This function returns a pointer to the first neighbor object in the data model list.
+	 *
+	 * @returns A pointer to the first neighbor object of type dm_neighbor_t.
+	 * @retval nullptr If the data model list is empty.
+	 *
+	 * @note Ensure that the data model list is initialized before calling this function.
+	 */
+	dm_neighbor_t *get_first_neighbor() { return m_data_model_list.get_first_neighbor(); }
+    
+	/**!
+	 * @brief Retrieves the next network in the data model list.
+	 *
+	 * This function returns the next neighbor object following the provided neighbor
+	 * in the data model list. If the provided network is the last in the list,
+	 * the function may return a null pointer or handle it as per implementation.
+	 *
+	 * @param[in] neigh A pointer to the current neighbor object from which the next
+	 * neighbor is to be retrieved.
+	 *
+	 * @returns A pointer to the next neighbor object in the list.
+	 * @retval nullptr If the provided neighbor is the last in the list or if the
+	 * list is empty.
+	 *
+	 * @note Ensure that the provided neighbor pointer is valid and part of the
+	 * data model list to avoid undefined behavior.
+	 */
+	dm_neighbor_t *get_next_neighbor(dm_neighbor_t *neigh) { return m_data_model_list.get_next_neighbor(neigh); }
+    
+	/**!
+	 * @brief Retrieves the neighbor associated with the given key.
+	 *
+	 * This function searches for and returns the neighbor object that corresponds
+	 * to the specified key from the data model list.
+	 *
+	 * @param[in] key A constant character pointer representing the key used to
+	 * identify the neighbor.
+	 *
+	 * @returns A pointer to the dm_neighbor_t object associated with the given key.
+	 * @retval nullptr If no neighbor is found for the specified key.
+	 *
+	 * @note Ensure that the key provided is valid and corresponds to an existing
+	 * neighbor in the data model list.
+	 */
+	dm_neighbor_t *get_neighbor(const char *key) { return m_data_model_list.get_neighbor(key); }
+    
+	/**!
+	 * @brief Removes a neighbor from the data model list.
+	 *
+	 * This function removes the neighbor identified by the given key from the data model list.
+	 *
+	 * @param[in] key A pointer to a character string representing the key of the neighbor to be removed.
+	 *
+	 * @note Ensure that the key provided is valid and corresponds to an existing neighbor in the list.
+	 */
+	void remove_neighbor(const char *key) { m_data_model_list.remove_neighbor(key); }
+    
+	/**!
+	 * @brief Puts a neighbor into the data model list.
+	 *
+	 * This function adds a neighbor to the data model list using the provided key.
+	 *
+	 * @param[in] key A constant character pointer representing the key associated with the neighbor.
+	 * @param[in] neigh A pointer to a dm_neighbor_t structure representing the neighbor to be added.
+	 *
+	 * @note Ensure that the key and neighbor are valid before calling this function.
+	 */
+	void put_neighbor(const char *key, const dm_neighbor_t *neigh) { m_data_model_list.put_neighbor(key, neigh); }
+
+	//xxx - pherur end
     
 	/**!
 	 * @brief Retrieves the first device from the data model list.

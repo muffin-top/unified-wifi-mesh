@@ -154,7 +154,7 @@ public:
 	 * @note Ensure that the list is initialized before calling this function.
 	 */
 	dm_network_t *get_first_network();
-    
+    dm_neighbor_t *get_first_neighbor();
 	/**!
 	 * @brief Retrieves the next network in the list.
 	 *
@@ -168,7 +168,7 @@ public:
 	 * @note Ensure that the provided network pointer is valid before calling this function.
 	 */
 	dm_network_t *get_next_network(dm_network_t *net);
-    
+    dm_neighbor_t *get_next_neighbor(dm_neighbor_t *neigh);
 	/**!
 	 * @brief Retrieves the network associated with the given key.
 	 *
@@ -185,7 +185,7 @@ public:
 	 * network.
 	 */
 	dm_network_t *get_network(const char *key);
-    
+    dm_neighbor_t *get_neighbor(const char *key);
 	/**!
 	 * @brief Removes a network from the list based on the provided key.
 	 *
@@ -196,7 +196,7 @@ public:
 	 * @note Ensure that the key provided is valid and corresponds to an existing network in the list.
 	 */
 	void remove_network(const char *key);
-    
+    void remove_neighbor(const char *key);
 	/**!
 	 * @brief Adds a network to the list using the specified key.
 	 *
@@ -208,7 +208,7 @@ public:
 	 * @note Ensure that the key and network are valid and properly initialized before calling this function.
 	 */
 	void put_network(const char *key, const dm_network_t *net);
-
+	void put_neighbor(const char *key, const dm_neighbor_t *neigh);
     
 	/**!
 	 * @brief Retrieves the first device from the list.

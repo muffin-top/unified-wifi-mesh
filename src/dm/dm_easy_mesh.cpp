@@ -42,6 +42,7 @@
 #include <fstream>
 #include <stdexcept>
 #include "dm_easy_mesh.h"
+#include "dm_neighbor.h"
 #include "em_cmd_dev_init.h"
 #include <cjson/cJSON.h>
 #include "em_cmd_sta_list.h"
@@ -53,6 +54,7 @@ std::atomic<int> dm_easy_mesh_t::s_counter{0};
 dm_easy_mesh_t& dm_easy_mesh_t::operator = (dm_easy_mesh_t const& obj)
 {
     dm_sta_t *sta;
+    dm_neighbor_t *neigh;
     em_long_string_t key;
     mac_addr_str_t radio_mac_str, bss_mac_str, sta_mac_str;
 
@@ -123,6 +125,18 @@ dm_easy_mesh_t& dm_easy_mesh_t::operator = (dm_easy_mesh_t const& obj)
             snprintf(key, sizeof(em_long_string_t), "%s@%s@%s", sta_mac_str, bss_mac_str, radio_mac_str);
             hash_map_put(m_sta_map, strdup(key), new dm_sta_t(*sta));
             sta = static_cast<dm_sta_t *> (hash_map_get_next(obj.m_sta_map, sta));
+        }
+    }
+
+    if (m_neighbor_map == NULL) {
+        m_neighbor_map = hash_map_create();
+    }
+
+    if (obj.m_neighbor_map != NULL && m_neighbor_map != NULL) {
+        neigh = static_cast<dm_neighbor_t *> (hash_map_get_first(obj.m_neighbor_map));
+        while (neigh != NULL) {
+            hash_map_put( m_neighbor_map, strdup(neigh->m_key), new dm_neighbor_t(*neigh));
+            neigh = static_cast<dm_neighbor_t *>(hash_map_get_next(obj.m_neighbor_map, neigh));
         }
     }
 
@@ -2820,6 +2834,62 @@ em_sta_info_t *dm_easy_mesh_t::get_next_sta_info(em_sta_info_t *info, em_target_
     return &sta->m_sta_info;
 }
 
+dm_neighbor_t *dm_easy_mesh_t::get_first_neighbor()
+{
+    dm_neighbor_t *neigh;
+
+    neigh = static_cast<dm_neighbor_t *>(hash_map_get_first(m_neighbor_map));
+
+    if (neigh == NULL) {
+        return NULL;
+    }
+
+    return neigh;
+}
+
+dm_neighbor_t *dm_easy_mesh_t::get_next_neighbor(dm_neighbor_t *neigh)
+{
+    if (neigh == NULL) {
+        return NULL;
+    }
+
+    return static_cast<dm_neighbor_t *>(hash_map_get_next(m_neighbor_map, neigh));
+}
+
+dm_neighbor_t *dm_easy_mesh_t::get_neighbor(const char *key)
+{
+    if (key == NULL) {
+        return NULL;
+    }
+
+    return static_cast<dm_neighbor_t *>(hash_map_get(m_neighbor_map, key));
+}
+
+void dm_easy_mesh_t::put_neighbor(const char *key,
+                                  const dm_neighbor_t *neigh)
+{
+    if ((key == NULL) || (neigh == NULL)) {
+        return;
+    }
+
+//    hash_map_put(m_neighbor_map, strdup(key), new dm_neighbor_t(*neigh));
+}
+
+void dm_easy_mesh_t::remove_neighbor(const char *key)
+{
+    dm_neighbor_t *neigh;
+
+    if (key == NULL) {
+        return;
+    }
+
+    neigh = static_cast<dm_neighbor_t *>(hash_map_remove(m_neighbor_map, key));
+
+    if (neigh != NULL) {
+        delete neigh;
+    }
+}
+
 bool dm_easy_mesh_t::has_at_least_one_associated_sta()
 {
     dm_sta_t *sta;
@@ -3034,8 +3104,22 @@ void dm_easy_mesh_t::deinit()
     dm_sta_t *tmp_sta = NULL;
 	dm_scan_result_t	*res = NULL;
 	dm_scan_result_t	*tmp_res = NULL;
-    em_2xlong_string_t key;
     mac_addr_str_t dev_mac_str, radio_mac_str, bss_mac_str, sta_mac_str, scanner_mac_str;
+    dm_neighbor_t *neigh;
+    dm_neighbor_t *tmp_neigh;
+    em_long_string_t key;
+
+     // destroy elements of m_neighbor_map
+    neigh = static_cast<dm_neighbor_t *>(hash_map_get_first(m_neighbor_map));
+
+    while (neigh != NULL) {
+        tmp_neigh = neigh;
+        neigh = static_cast<dm_neighbor_t *>(hash_map_get_next(m_neighbor_map, neigh));
+        hash_map_remove(m_neighbor_map, tmp_neigh->m_key);
+        delete tmp_neigh;
+    }
+    hash_map_destroy(m_neighbor_map);
+    m_neighbor_map = NULL;
 
     //destroy elements of m_scan_result_map
 	res = static_cast<dm_scan_result_t *> (hash_map_get_first(m_scan_result_map));
@@ -3635,6 +3719,7 @@ int dm_easy_mesh_t::init()
 
     m_scan_result_map = hash_map_create();
     m_sta_map = hash_map_create();
+    m_neighbor_map = hash_map_create();
     m_sta_assoc_map = hash_map_create();
     m_sta_dassoc_map = hash_map_create();
     m_wifi_data = static_cast<webconfig_subdoc_data_t*> (malloc(sizeof(webconfig_subdoc_data_t)));

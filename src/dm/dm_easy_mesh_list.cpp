@@ -45,6 +45,92 @@
 #include "em_cmd_ap_cap.h"
 #include "tr_181.h"
 
+// xxx - pherur begin
+/*
+virtual dm_neighbor_t* get_first_neighbor() = 0;
+virtual dm_neighbor_t* get_next_neighbor(dm_neighbor_t*) = 0;
+virtual dm_neighbor_t* get_neighbor(const char*) = 0;
+virtual void remove_neighbor(const char*) = 0;
+virtual void put_neighbor(const char*, const dm_neighbor_t*) = 0;
+*/
+dm_neighbor_t *dm_easy_mesh_list_t::get_first_neighbor()
+{
+    dm_easy_mesh_t *dm;
+
+    dm = static_cast<dm_easy_mesh_t *> (hash_map_get_first(m_list));
+    if (dm == NULL) {
+		return NULL;
+    }
+
+//    return dm->get_neighbor();
+    return NULL;
+}
+
+dm_neighbor_t *dm_easy_mesh_list_t::get_next_neighbor(dm_neighbor_t *neigh)
+{   
+#if 0
+	dm_easy_mesh_t *dm;
+	bool return_next = false;
+
+	dm = static_cast<dm_easy_mesh_t *> (hash_map_get_first(m_list));
+	while (dm != NULL) {
+		if (return_next == true) {
+			break;
+		}
+		if (dm->get_neighbor() == neigh) {
+			return_next = true;
+		}	
+		dm = static_cast<dm_easy_mesh_t *> (hash_map_get_next(m_list, dm));
+	}
+
+    return ((return_next == true) && (dm != NULL)) ? dm->get_neighbor():NULL;
+#endif
+    return NULL;    
+}
+
+
+// pherur brainstorm
+dm_neighbor_t *dm_easy_mesh_list_t::get_neighbor(const char *key)
+{
+    dm_easy_mesh_t *dm;
+    em_neighbor_t neighbor = {};
+
+    dm_neighbor_t::parse_neighbor_from_key(key, &neighbor);
+
+    if ((dm = get_data_model(neighbor.net_id, neighbor.discoverer_mac)) != NULL) {
+        return dm->get_neighbor(key);
+    }
+
+    return NULL;
+}
+
+void dm_easy_mesh_list_t::put_neighbor(const char *key,
+                                       const dm_neighbor_t *neighbor)
+{
+    dm_easy_mesh_t *dm;
+    em_neighbor_t id = {};
+
+    dm_neighbor_t::parse_neighbor_from_key(key, &id);
+
+    if ((dm = get_data_model(id.net_id, id.discoverer_mac)) != NULL) {
+        dm->put_neighbor(key, neighbor);
+    }
+}
+
+void dm_easy_mesh_list_t::remove_neighbor(const char *key)
+{
+    dm_easy_mesh_t *dm;
+    em_neighbor_t id;
+
+    dm_neighbor_t::parse_neighbor_from_key(key, &id);
+
+    if ((dm = get_data_model(id.net_id,
+                             id.discoverer_mac)) != NULL) {
+        dm->remove_neighbor(key);
+    }
+}
+// xxx - pherur end
+
 dm_network_t *dm_easy_mesh_list_t::get_first_network()
 {
     dm_network_t *net = NULL;

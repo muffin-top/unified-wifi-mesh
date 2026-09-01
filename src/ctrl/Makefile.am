@@ -111,6 +111,8 @@ onewifi_em_ctrl_SOURCES =  \
      $(top_srcdir)/src/dm/dm_cac_comp.cpp \
      $(top_srcdir)/src/dm/dm_easy_mesh.cpp \
      $(top_srcdir)/src/dm/dm_network.cpp \
+   	 $(top_srcdir)/src/dm/dm_neighbor.cpp \
+   	 $(top_srcdir)/src/dm/dm_neighbor_list.cpp \
      $(top_srcdir)/src/dm/dm_op_class.cpp \
      $(top_srcdir)/src/dm/dm_radio_cap.cpp \
      $(top_srcdir)/src/dm/dm_ssid_2_vid_map.cpp \
@@ -227,7 +229,6 @@ onewifi_em_ctrl_test_SOURCES = $(onewifi_em_ctrl_SOURCES) \
 	$(top_srcdir)/tests/test_l1_em_msg.cpp \
 	$(top_srcdir)/tests/test_l1_timer.cpp \
 	$(top_srcdir)/tests/test_l1_util.cpp \
-	$(top_srcdir)/src/dm/dm_neighbor.cpp \
 	$(top_srcdir)/tests/test_l1_dm_neighbor.cpp \
 	$(top_srcdir)/tests/test_l1_ec_1905_encrypt_layer.cpp \
 	$(top_srcdir)/tests/test_l1_ec_enrollee.cpp \

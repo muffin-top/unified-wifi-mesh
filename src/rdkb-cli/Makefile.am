@@ -81,6 +81,8 @@ libemcli_la_SOURCES = \
  $(top_srcdir)/src/dm/dm_dpp.cpp \
  $(top_srcdir)/src/dm/dm_network_ssid.cpp \
  $(top_srcdir)/src/dm/dm_network.cpp \
+ $(top_srcdir)/src/dm/dm_neighbor.cpp \
+ $(top_srcdir)/src/dm/dm_neighbor_list.cpp \
  $(top_srcdir)/src/dm/dm_op_class.cpp \
  $(top_srcdir)/src/dm/dm_policy.cpp \
  $(top_srcdir)/src/dm/dm_sta.cpp \

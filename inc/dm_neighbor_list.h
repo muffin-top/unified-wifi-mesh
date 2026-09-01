@@ -25,14 +25,14 @@
 
 class dm_easy_mesh_t;
 
-class dm_neighbor_list_t : public dm_neighbor_t, public db_easy_mesh_t {
+class dm_neighbor_list_t : public dm_neighbor_t, public db_easy_mesh_t, virtual public tr_181_t {
 
 public:
     int init();
 
 
-    dm_orch_type_t get_dm_orch_type(db_client_t& db_client, const dm_neighbor_t& bss);
-    void update_list(const dm_neighbor_t& bss, dm_orch_type_t op);	
+    dm_orch_type_t get_dm_orch_type(db_client_t& db_client, const dm_neighbor_t& neighbor);
+    void update_list(const dm_neighbor_t& neighbor, dm_orch_type_t op);	
     void delete_list();
 
     void init_table();
@@ -42,14 +42,14 @@ public:
     bool search_db(db_client_t& db_client, void *ctx, void *key);
     bool operator == (const db_easy_mesh_t& obj);
     int set_config(db_client_t& db_client, const cJSON *obj, void *parent_id);
-    int set_config(db_client_t& db_client, dm_neighbor_t& bss, void *parent_id);
+    int set_config(db_client_t& db_client, dm_neighbor_t& neighbor, void *parent_id);
     int get_config(cJSON *obj, void *parent_id, bool summary = false);
 
     virtual dm_neighbor_t *get_first_neighbor() = 0;
-    virtual dm_neighbor_t *get_next_neighbor(dm_neighbor_t *bss) = 0;
+    virtual dm_neighbor_t *get_next_neighbor(dm_neighbor_t *neighbor) = 0;
     virtual dm_neighbor_t *get_neighbor(const char *key) = 0;
     virtual void remove_neighbor(const char *key) = 0;
-    virtual void put_neighbor(const char *key, const dm_neighbor_t *bss) = 0;
+    virtual void put_neighbor(const char *key, const dm_neighbor_t *neighbor) = 0;
 
 };
 

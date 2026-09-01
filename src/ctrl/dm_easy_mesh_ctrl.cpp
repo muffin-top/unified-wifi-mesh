@@ -3548,6 +3548,8 @@ void dm_easy_mesh_ctrl_t::init_tables()
 {
     dm_network_list_t::init();
     dm_device_list_t::init();
+    printf("%s:%d: pherur Initialize Neighbor List table\n", __func__, __LINE__);
+    dm_neighbor_list_t::init();
     dm_network_ssid_list_t::init();
     dm_ieee_1905_security_list_t::init();
     dm_radio_cap_list_t::init();

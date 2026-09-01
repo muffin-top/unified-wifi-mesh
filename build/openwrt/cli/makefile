@@ -68,6 +68,7 @@ CLI_SOURCES = $(wildcard $(ONEWIFI_EM_SRC)/cli/*.cpp) \
     $(ONEWIFI_EM_SRC)/dm/dm_dpp.cpp \
     $(ONEWIFI_EM_SRC)/dm/dm_network_ssid.cpp \
     $(ONEWIFI_EM_SRC)/dm/dm_network.cpp \
+    $(ONEWIFI_EM_SRC)/dm/dm_neighbor.cpp \
     $(ONEWIFI_EM_SRC)/dm/dm_op_class.cpp \
     $(ONEWIFI_EM_SRC)/dm/dm_policy.cpp \
     $(ONEWIFI_EM_SRC)/dm/dm_scan_result.cpp \
